@@ -1,2 +1,2 @@
-openbore==0.1.1
 streamlit
+openbore @ git+https://github.com/iamnotai123-sudo/openbore.git@v0.1.1
