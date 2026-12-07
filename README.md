@@ -16,15 +16,6 @@ A web app for geotechnical engineers: upload borehole data and get classified lo
 - Download the results and the PDF report.
 - When data needed for a classification is missing, such as LL and PL for sands with fines, the app says what to add instead of guessing a symbol. Add it and re-run.
 
-## Run locally
-
-```bash
-git clone [https://github.com/iamnotai123-sudo/boresight.git](https://github.com/iamnotai123-sudo/boresight.git)
-cd boresight
-pip install -r requirements.txt
-streamlit run streamlit_app.py
-```
-
 ## Development
 
 ```bash
