@@ -1,4 +1,4 @@
-"""OpenBore - borehole data to ground model, SPT analysis and PDF report."""
+"""BoreSight - borehole data to ground model, SPT analysis and PDF report."""
 from __future__ import annotations
 
 import io
@@ -22,7 +22,7 @@ from openbore.spt import CN_INFO, Footing
 from openbore.spt_analysis import CU_METHODS, SPTOptions, analyse_spt
 from openbore.validate import has_errors, validate
 
-st.set_page_config(page_title="OpenBore", layout="wide")
+st.set_page_config(page_title="BoreSight", layout="wide")
 
 DEF = SPTOptions()
 DEF_F = Footing()
@@ -82,7 +82,7 @@ def count_ags_issues(errs) -> int:
 
 
 # ------------------------------------------------------------------ sidebar
-st.sidebar.title("OpenBore")
+st.sidebar.title("BoreSight")
 
 st.sidebar.header("1. Project")
 project = st.sidebar.text_input("Project name", "Geotechnical borehole report")
@@ -176,7 +176,7 @@ with st.sidebar.expander("Footing", expanded=False):
     fos = st.number_input("Factor of safety", 1.0, 5.0, key="o_fos")
 
 # ------------------------------------------------------------------ main
-st.title(project or "OpenBore")
+st.title(project or "BoreSight")
 if client:
     st.caption(f"Client: {client}")
 
@@ -314,7 +314,7 @@ with tabs[7]:
               "validation": issues}
     if spt_results is not None:
         tables["spt_results"] = spt_results
-    d[2].download_button("Everything (Excel)", to_excel(tables), "openbore_data.xlsx")
+    d[2].download_button("Everything (Excel)", to_excel(tables), "boresight_data.xlsx")
 
     st.subheader("Visuals")
     st.download_button("3D scene (interactive HTML)",
@@ -337,11 +337,11 @@ with tabs[7]:
                 st.error(f"Report failed: {e}")
     if "pdf" in st.session_state:
         st.download_button("Download PDF report", st.session_state["pdf"],
-                           "openbore_report.pdf", "application/pdf")
+                           "boresight_report.pdf", "application/pdf")
 
     st.subheader("Bundle")
     files = {f"{k}.csv": csv_bytes(v) for k, v in tables.items()}
     files["scene_3d.html"] = fig3d.to_html(include_plotlyjs="cdn").encode()
     if "pdf" in st.session_state:
         files["report.pdf"] = st.session_state["pdf"]
-    st.download_button("ZIP of all files", to_zip(files), "openbore_bundle.zip")
+    st.download_button("ZIP of all files", to_zip(files), "boresight_bundle.zip")
