@@ -1,0 +1,2 @@
+openbore @ git+https://github.com/iamnotai123-sudo/openbore.git@main
+streamlit
