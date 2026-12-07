@@ -10,7 +10,6 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
-
 from openbore import synthetic
 from openbore.ingest import load_ags4, load_csv, load_excel
 from openbore.plan_map import plot_plan_map
